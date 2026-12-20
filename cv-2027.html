@@ -6,7 +6,88 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tony Suonvieri – CV 2027</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.4/lottie.min.js"></script>
-    <script src="animate-on-scroll.js" defer></script>
+    <style id="cv-2027-sharp-icons">
+      .interest1 ul li .lottie {
+        width: clamp(72px, 7vw, 88px);
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        cursor: pointer;
+        overflow: visible;
+      }
+      .interest1 ul li .lottie svg {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        shape-rendering: geometricPrecision;
+      }
+      .interest1 ul li .lottie:focus-visible {
+        outline: 2px solid #617D7E;
+        outline-offset: 4px;
+        border-radius: 50%;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .skills_container .lottie { transition: none; }
+      }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const icons = Array.from(document.querySelectorAll('.skills_container .lottie'));
+      const animations = new Map();
+      function loadIcon(icon) {
+        if (animations.has(icon)) return animations.get(icon);
+        if (!window.bodymovin) return null;
+        const animation = bodymovin.loadAnimation({
+          container: icon,
+          renderer: 'svg',
+          loop: false,
+          autoplay: true,
+          path: icon.getAttribute('data-path'),
+          rendererSettings: {
+            preserveAspectRatio: 'xMidYMid meet',
+            progressiveLoad: false
+          }
+        });
+        animations.set(icon, animation);
+        return animation;
+      }
+      const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            loadIcon(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 }) : null;
+      icons.forEach(icon => {
+        const label = icon.parentElement.querySelector('span');
+        icon.setAttribute('role', 'button');
+        icon.setAttribute('tabindex', '0');
+        icon.setAttribute('aria-label', 'Spela upp animation: ' + (label ? (label.dataset.content || label.textContent.trim()) : 'Färdighet'));
+        function replay() {
+          const animation = loadIcon(icon);
+          if (!animation) return;
+          if (animation.isLoaded) {
+            animation.goToAndPlay(0, true);
+          } else {
+            const onReady = () => {
+              animation.removeEventListener('DOMLoaded', onReady);
+              animation.goToAndPlay(0, true);
+            };
+            animation.addEventListener('DOMLoaded', onReady);
+          }
+        }
+        icon.addEventListener('click', replay);
+        icon.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            replay();
+          }
+        });
+        if (observer) observer.observe(icon); else loadIcon(icon);
+      });
+    });
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
         integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
