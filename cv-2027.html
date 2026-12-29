@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tony Suonvieri – CV 2027</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.4/lottie.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.4/lottie.min.js"></script>
     
     <script>
     (() => {
@@ -163,12 +163,16 @@
           container: icon,
           renderer: 'svg',
           loop: false,
-          autoplay: true,
+          autoplay: false,
           path: icon.getAttribute('data-path'),
           rendererSettings: {
             preserveAspectRatio: 'xMidYMid meet',
             progressiveLoad: false
           }
+        });
+        animation.addEventListener('DOMLoaded', () => {
+          animation.goToAndStop(Math.max(0, animation.totalFrames - 1), true);
+          icon.classList.add('animation-ready');
         });
         animations.set(icon, animation);
         return animation;
@@ -217,7 +221,6 @@
         integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" type="text/css" href="style.css">
-    <script src="animateDots.js" defer></script>
     <script src="popup.js"></script>
     <link rel="preconnect" href="https://player.vimeo.com" crossorigin>
     <link rel="preconnect" href="https://i.vimeocdn.com" crossorigin>
@@ -329,7 +332,6 @@
     </script>
 
     <script src="videoLoad.js" defer></script>
-    <script src="loader.js" defer></script>
     <script src="arrow-button.js" defer></script>
     <script src="modal.js" defer></script>
     <script src="lang.js" defer></script>
@@ -353,9 +355,17 @@
     margin: 0;
   }
 </style>
+<style>
+  .skills_container .lottie { position: relative; }
+  .skills_container .lottie > .skill-still { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .skills_container .lottie:not(.animation-ready) > svg:not(.skill-still),
+  .interest1 .skills_container .lottie.animation-ready > .skill-still { visibility: hidden; }
+  .profileText .dots .dot, .skills1 .box1 .percent1 .dots .dot { transform: none; opacity: 1; }
+  .skills1 .box1 .percent1 .dots .dot.transparent { opacity: .55; }
+</style>
 </head>
 
-<body>
+<body class="is-ready">
 
     <div class="videobakgrund">
         <div class="video-overlay"></div>
@@ -364,10 +374,7 @@
         </video>
     </div>
 
-    <div id="loadingScreen"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #fff; display: flex; justify-content: center; align-items: center; z-index: 100;">
-        <div class="loader"></div>
-    </div>
+
 
 
     <div class="container">
@@ -707,31 +714,36 @@
                         <li>
                             <div class="lottie"
                                 data-path="https://lottie.host/1415507d-a823-4acf-8f69-e43b53559f02/NHcguvT39v.json">
-                            </div>
+                                <svg class="skill-still" aria-hidden="true" viewBox="0 0 65 65"><circle cx="32.5" cy="32.5" r="30" fill="#f68a46"/><path transform="translate(18 18) scale(1.2)" d="M3 4h13v9H8l-4 3v-3H3z M18 8h3v11h-3v2l-4-3h-4v-3" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
                             <span class="text-label" data-content="KOMMUNIKATION">KOMMU-NIKATION</span>
                         </li>
                         <li>
                             <div class="lottie"
                                 data-path="https://lottie.host/d41a0f6a-e62b-4adc-8ad3-9b448ecdee54/8Tsq4DxD5A.json">
-                            </div>
+                                <svg class="skill-still" aria-hidden="true" viewBox="0 0 65 65"><circle cx="32.5" cy="32.5" r="30" fill="#d6c941"/><path transform="translate(18 18) scale(1.2)" d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8z M9 20h6" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
                             <span class="text-label" data-content="IDÉSKAPANDE">IDÉ- <br>SKAPANDE</span>
                         </li>
                         <li>
                             <div class="lottie"
                                 data-path="https://lottie.host/ad6fdefb-d597-4308-bf94-e74c648e6c7b/bIhT0ZaE5M.json">
-                            </div>
+                                <svg class="skill-still" aria-hidden="true" viewBox="0 0 65 65"><circle cx="32.5" cy="32.5" r="30" fill="#99bd64"/><path transform="translate(18 18) scale(1.2)" d="M3 8h6c-2-5 5-5 4 0h6v5c5-1 5 5 0 4v4H3z" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
                             <span class="text-label" data-content="PROBLEMLÖSNING">PROBLEM-LÖSNING</span>
                         </li>
                         <li>
                             <div class="lottie"
                                 data-path="https://lottie.host/8eb322a1-05b2-40ab-8b54-ff04b4bf7fdc/cNxKajDzkG.json">
-                            </div>
+                                <svg class="skill-still" aria-hidden="true" viewBox="0 0 65 65"><circle cx="32.5" cy="32.5" r="30" fill="#69b473"/><path transform="translate(18 18) scale(1.2)" d="M12 3a9 9 0 1 0 .1 0 M12 6v6l4 2" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
                             <span class="text-label" data-content="TIDSHANTERING">TIDS-HANTERING</span>
                         </li>
                         <li>
                             <div class="lottie"
                                 data-path="https://lottie.host/667f6eba-0507-4b69-8020-7bf95d1a7467/fPEJBocHpC.json">
-                            </div>
+                                <svg class="skill-still" aria-hidden="true" viewBox="0 0 65 65"><circle cx="32.5" cy="32.5" r="30" fill="#369171"/><path transform="translate(18 18) scale(1.2)" d="M7 5a3 3 0 1 0 .1 0 M17 5a3 3 0 1 0 .1 0 M2 20v-3a5 5 0 0 1 10 0v3 M13 13a5 5 0 0 1 9 4v3" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
                             <span class="text-label" data-content="TEAMWORK">TEAM- <br>WORK</span>
                         </li>
                     </ul>
@@ -740,31 +752,36 @@
                         <li>
                             <div class="lottie"
                                 data-path="https://lottie.host/468cd2e6-a293-4e2d-86a4-95d2c34bf2b0/U6Muo9JI3V.json">
-                            </div>
+                                <svg class="skill-still" aria-hidden="true" viewBox="0 0 65 65"><circle cx="32.5" cy="32.5" r="30" fill="#f68a46"/><path transform="translate(18 18) scale(1.2)" d="M2 7h5l2-3h6l2 3h5v13H2z M12 9a4 4 0 1 0 .1 0" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
                             <span>FOTO</span>
                         </li>
                         <li>
                             <div class="lottie"
                                 data-path="https://lottie.host/09dd5e32-56e4-4363-a721-2b15e3c5543a/LktgyoUcVN.json">
-                            </div>
+                                <svg class="skill-still" aria-hidden="true" viewBox="0 0 65 65"><circle cx="32.5" cy="32.5" r="30" fill="#d6c941"/><path transform="translate(18 18) scale(1.2)" d="M2 6h13v13H2z M15 10l7-4v13l-7-4z" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
                             <span>VIDEO</span>
                         </li>
                         <li>
                             <div class="lottie"
                                 data-path="https://lottie.host/58074721-e211-49c4-a404-5a610b8011b0/7qtqK3TbVE.json">
-                            </div>
+                                <svg class="skill-still" aria-hidden="true" viewBox="0 0 65 65"><circle cx="32.5" cy="32.5" r="30" fill="#99bd64"/><path transform="translate(18 18) scale(1.2)" d="M2 5h20v14H2z M2 9h20 M6 5l3 4 M13 5l3 4 M9 12l5 2-5 2z" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
                             <span>REDIGERING</span>
                         </li>
                         <li>
                             <div class="lottie"
                                 data-path="https://lottie.host/95417527-dae9-48a5-8314-96079786e6df/U4hvoEXATH.json">
-                            </div>
+                                <svg class="skill-still" aria-hidden="true" viewBox="0 0 65 65"><circle cx="32.5" cy="32.5" r="30" fill="#69b473"/><path transform="translate(18 18) scale(1.2)" d="M7 6l-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
                             <span>HTML/CSS</span>
                         </li>
                         <li>
                             <div class="lottie"
                                 data-path="https://lottie.host/5a6d59bc-516c-4247-9955-742122ba6855/iMZe05SigJ.json">
-                            </div>
+                                <svg class="skill-still" aria-hidden="true" viewBox="0 0 65 65"><circle cx="32.5" cy="32.5" r="30" fill="#369171"/><path transform="translate(18 18) scale(1.2)" d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11a7 7 0 0 0 14 0 M12 18v4 M8 22h8" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
                             <span>LIVE</span>
                         </li>
                     </ul>
