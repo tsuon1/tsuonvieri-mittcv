@@ -199,6 +199,9 @@
             animation.addEventListener('DOMLoaded', onReady);
           }
         }
+        icon.addEventListener('pointerenter', event => {
+          if (event.pointerType === 'mouse') replay();
+        });
         icon.addEventListener('click', replay);
         icon.addEventListener('keydown', event => {
           if (event.key === 'Enter' || event.key === ' ') {
