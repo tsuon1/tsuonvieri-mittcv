@@ -182,12 +182,13 @@
           }
         });
         animation.addEventListener('DOMLoaded', () => {
-          animation.goToAndStop(Math.max(0, animation.totalFrames - 1), true);
+          animation.goToAndPlay(0, true);
           icon.classList.add('animation-ready');
         });
         animations.set(icon, animation);
         return animation;
       }
+      loadEngine().then(() => icons.forEach(loadIcon)).catch(() => {});
       icons.forEach(icon => {
         const label = icon.parentElement.querySelector('span');
         icon.setAttribute('role', 'button');
