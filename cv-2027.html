@@ -337,6 +337,7 @@
         video.play().catch(() => {});
       }, { once: true });
     </script>
+    <script src="animateDots.js" defer></script>
     <script src="arrow-button.js" defer></script>
     <script src="modal.js" defer></script>
     <script src="lang.js" defer></script>
@@ -365,8 +366,6 @@
   .skills_container .lottie > .skill-still { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
   .skills_container .lottie:not(.animation-ready) > svg:not(.skill-still),
   .interest1 .skills_container .lottie.animation-ready > .skill-still { visibility: hidden; }
-  .profileText .dots .dot, .skills1 .box1 .percent1 .dots .dot { transform: none; opacity: 1; }
-  .skills1 .box1 .percent1 .dots .dot.transparent { opacity: .55; }
 </style>
 <style>body, body *:not(.fa) { font-family: "Nirmala UI Local", "Segoe UI", Arial, sans-serif; } @font-face { font-family: "Nirmala UI Local"; src: local("Nirmala UI"); } @font-face { font-family: "Nirmala UI Local"; font-weight: bold; src: local("Nirmala UI Bold"); }</style>
 </head>
