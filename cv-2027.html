@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tony Suonvieri – CV 2027</title>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.4/lottie.min.js"></script>
+    
     
     <script>
     (() => {
@@ -156,6 +156,17 @@
     document.addEventListener('DOMContentLoaded', () => {
       const icons = Array.from(document.querySelectorAll('.skills_container .lottie'));
       const animations = new Map();
+      let engine;
+      function loadEngine() {
+        if (!engine) engine = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.onload = resolve;
+          script.onerror = () => { engine = null; script.remove(); reject(); };
+          script.src = 'https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.4/lottie.min.js';
+          document.head.append(script);
+        });
+        return engine;
+      }
       function loadIcon(icon) {
         if (animations.has(icon)) return animations.get(icon);
         if (!window.bodymovin) return null;
@@ -177,20 +188,13 @@
         animations.set(icon, animation);
         return animation;
       }
-      const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            loadIcon(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.2 }) : null;
       icons.forEach(icon => {
         const label = icon.parentElement.querySelector('span');
         icon.setAttribute('role', 'button');
         icon.setAttribute('tabindex', '0');
         icon.setAttribute('aria-label', 'Spela upp animation: ' + (label ? (label.dataset.content || label.textContent.trim()) : 'Färdighet'));
-        function replay() {
+        async function replay() {
+          try { await loadEngine(); } catch { return; }
           const animation = loadIcon(icon);
           if (!animation) return;
           if (animation.isLoaded) {
@@ -213,19 +217,16 @@
             replay();
           }
         });
-        if (observer) observer.observe(icon); else loadIcon(icon);
+
       });
     });
     </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
         integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" type="text/css" href="style.css">
-    <script src="popup.js"></script>
-    <link rel="preconnect" href="https://player.vimeo.com" crossorigin>
-    <link rel="preconnect" href="https://i.vimeocdn.com" crossorigin>
-    <link rel="preconnect" href="https://f.vimeocdn.com" crossorigin>
-    <script src="https://player.vimeo.com/api/player.js" defer></script>
+    <script defer src="popup.js"></script>
+    <script src="https://player.vimeo.com/api/player.js" async></script>
     <style>
       .popup-video.cv-video-standby {
         visibility: hidden;
@@ -319,19 +320,22 @@
         }
       };
 
-      document.addEventListener('DOMContentLoaded', () => {
-        ids.forEach((id, i) => setTimeout(() => {
-          const entry = prepare(id);
-          getPlayer(entry);
-        }, 200 + i * 250));
-      });
+
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && active) hide(active);
       });
     })();
     </script>
 
-    <script src="videoLoad.js" defer></script>
+    <script>
+      window.addEventListener('load', () => {
+        const video = document.getElementById('minVideo');
+        const source = video.querySelector('source');
+        source.src = source.dataset.src;
+        video.load();
+        video.play().catch(() => {});
+      }, { once: true });
+    </script>
     <script src="arrow-button.js" defer></script>
     <script src="modal.js" defer></script>
     <script src="lang.js" defer></script>
@@ -363,14 +367,15 @@
   .profileText .dots .dot, .skills1 .box1 .percent1 .dots .dot { transform: none; opacity: 1; }
   .skills1 .box1 .percent1 .dots .dot.transparent { opacity: .55; }
 </style>
+<style>body, body *:not(.fa) { font-family: "Nirmala UI Local", "Segoe UI", Arial, sans-serif; } @font-face { font-family: "Nirmala UI Local"; src: local("Nirmala UI"); } @font-face { font-family: "Nirmala UI Local"; font-weight: bold; src: local("Nirmala UI Bold"); }</style>
 </head>
 
 <body class="is-ready">
 
     <div class="videobakgrund">
         <div class="video-overlay"></div>
-        <video autoplay muted loop id="minVideo">
-            <source src="C0072_4_1.mp4" type="video/mp4">
+        <video autoplay muted loop playsinline preload="none" id="minVideo">
+            <source data-src="C0072_4_1.mp4" type="video/mp4">
         </video>
     </div>
 
@@ -384,7 +389,7 @@
         <div class="left_Side">
             <div class="profileText">
                 <div class="imgBx">
-                    <img src="img/t1.jpg" alt="Profilbild">
+                    <img fetchpriority="high" src="img/t1.jpg" alt="Profilbild">
                 </div>
 
                 <h2>Tony Suonvieri<br><span>Online Video Producent</span></h2>
@@ -1211,31 +1216,31 @@
                 <!-- Slider Content -->
                 <div class="modal-content">
                     <div class="mySlides">
-                        <img src="img2/INTRO_1-8.png" style="width:100%">
+                        <img loading="lazy" decoding="async" src="img2/INTRO_1-8.png" style="width:100%">
                     </div>
 
                     <div class="mySlides">
-                        <img src="img2/2.png" style="width:100%">
+                        <img loading="lazy" decoding="async" src="img2/2.png" style="width:100%">
                     </div>
 
                     <div class="mySlides">
-                        <img src="img2/3.png" style="width:100%">
+                        <img loading="lazy" decoding="async" src="img2/3.png" style="width:100%">
                     </div>
 
                     <div class="mySlides">
-                        <img src="img2/4.png" style="width:100%">
+                        <img loading="lazy" decoding="async" src="img2/4.png" style="width:100%">
                     </div>
 
                     <div class="mySlides">
-                        <img src="img2/5.png" style="width:100%">
+                        <img loading="lazy" decoding="async" src="img2/5.png" style="width:100%">
                     </div>
 
                     <div class="mySlides">
-                        <img src="img2/6.png" style="width:100%">
+                        <img loading="lazy" decoding="async" src="img2/6.png" style="width:100%">
                     </div>
 
                     <!-- <div class="mySlides">
-        <img src="img2/OUTRO.png" style="width:100%">
+        <img loading="lazy" decoding="async" src="img2/OUTRO.png" style="width:100%">
       </div> -->
 
                     <!-- <div class="mySlides">
