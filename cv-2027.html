@@ -2,6 +2,20 @@
 <html lang="sv">
 
 <head>
+    <script>
+      document.documentElement.classList.add('cv-loading');
+      const cvVisible = new Promise(resolve => {
+        document.addEventListener('cv-visible', resolve, { once: true });
+      });
+    </script>
+    <style>
+      html.cv-loading body { background: #f7f7f5; }
+      html.cv-loading .container { display: none; }
+      html.cv-loading .videobakgrund { opacity: 0; }
+      #cv-load-status { display: none; }
+      html.cv-loading #cv-load-status { display: block; color: #355657; font: 16px system-ui, sans-serif; }
+      html.cv-video-unavailable body { background: #f7f7f5; }
+    </style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tony Suonvieri – CV 2027</title>
@@ -188,7 +202,7 @@
         animations.set(icon, animation);
         return animation;
       }
-      loadEngine().then(() => icons.forEach(loadIcon)).catch(() => {});
+      cvVisible.then(loadEngine).then(() => icons.forEach(loadIcon)).catch(() => {});
       icons.forEach(icon => {
         const label = icon.parentElement.querySelector('span');
         icon.setAttribute('role', 'button');
@@ -322,13 +336,13 @@
       };
 
 
-      document.addEventListener('DOMContentLoaded', () => {
+      cvVisible.then(() => {
         requestAnimationFrame(() => {
           ids.forEach((id, index) => {
             setTimeout(() => getPlayer(prepare(id)), 250 * index);
           });
         });
-      }, { once: true });
+      });
 
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && active) hide(active);
@@ -370,6 +384,7 @@
 </head>
 
 <body class="is-ready">
+    <div id="cv-load-status" role="status">Laddar CV…</div>
 
     <div class="videobakgrund">
         <div class="video-overlay"></div>
@@ -377,6 +392,35 @@
             <source src="C0072_4_1.mp4" type="video/mp4">
         </video>
     </div>
+    <script>
+      (() => {
+        const video = document.getElementById('minVideo');
+        let finished = false;
+        function reveal(hasFrame) {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timeout);
+          document.documentElement.classList.toggle('cv-video-unavailable', !hasFrame);
+          document.documentElement.classList.remove('cv-loading');
+          document.dispatchEvent(new Event('cv-visible'));
+        }
+        const timeout = setTimeout(() => reveal(video.readyState >= 2), 20000);
+        const source = video.querySelector('source');
+        source.addEventListener('error', () => reveal(false), { once: true });
+        video.addEventListener('error', () => reveal(false), { once: true });
+        if (video.requestVideoFrameCallback) {
+          video.requestVideoFrameCallback(() => reveal(true));
+        } else if (video.readyState >= 3) {
+          reveal(true);
+        } else {
+          video.addEventListener('canplay', () => reveal(true), { once: true });
+        }
+        video.play().catch(() => {
+          if (video.readyState >= 2) reveal(true);
+          else video.addEventListener('loadeddata', () => reveal(true), { once: true });
+        });
+      })();
+    </script>
 
 
 
